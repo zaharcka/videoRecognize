@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Video Analyzer API",
+    "_postman_id": "9b62c8e0-18c5-4a56-9e6f-0a4aef34c001",
+    "description": "Коллекция для тестирования REST API видеоанализатора",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Video",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/absolute/path/to/video.mp4"
+            },
+            {
+              "key": "words",
+              "type": "text",
+              "value": "[\"dog\", \"car\"]"
+            },
+            {
+              "key": "params",
+              "type": "text",
+              "value": "{\"model\":\"yolov8n\",\"confidence\":2,\"batch_size\":16,\"frame_skip\":1,\"imgsz\":416}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8000/analyze",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["analyze"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

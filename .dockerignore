@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.weights
+.git
+.gitignore
+.vscode
+venv
+dist
+build
